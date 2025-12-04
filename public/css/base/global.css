@@ -1,0 +1,92 @@
+/* global.css — regras utilitárias e componentes base */
+@import url('../base/variables.css');
+
+/* root font sizing for rem */
+html {
+  font-size: 16px;
+
+  
+  -webkit-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+
+/* container central */
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: calc(var(--gutter) * 0.75);
+  padding-right: calc(var(--gutter) * 0.75);
+}
+
+/* headings */
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  color: var(--text);
+  line-height: 1.15;
+  margin-bottom: 0.6rem;
+}
+
+h1 { font-size: var(--fs-xxl); }
+h2 { font-size: var(--fs-xl); }
+h3 { font-size: var(--fs-lg); }
+p { margin-bottom: 1rem; font-size: var(--fs-base); color: var(--text); }
+
+/* utilities */
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0);
+  white-space: nowrap; border: 0;
+}
+
+.flex { display: flex; }
+.grid { display: grid; }
+.center { display:flex; align-items:center; justify-content:center; }
+
+/* buttons base */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border-radius: 0.6rem;
+  cursor: pointer;
+  transition: transform var(--speed-fast) var(--ease), box-shadow var(--speed-fast) var(--ease);
+  box-shadow: var(--shadow-sm);
+  background: var(--primary);
+  color: var(--inverse-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.btn:active { transform: translateY(1px); }
+
+/* responsive image helper */
+.media-fit { width:100%; height:100%; object-fit:cover; }
+
+/* form basics */
+input[type="text"], input[type="email"], textarea, select {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid rgba(16,24,40,0.06);
+  transition: box-shadow var(--speed-fast);
+}
+
+input:focus, textarea:focus, select:focus {
+  box-shadow: 0 0 0 4px rgba(35,104,79,0.08);
+  outline: none;
+}
+
+/* small screens helpers */
+@media (max-width: 768px) {
+  .container { padding-left: 1rem; padding-right: 1rem; }
+  h1 { font-size: 1.25rem; }
+}

@@ -1,0 +1,15 @@
+.page.o-evento .sobre-evento,
+.page.o-evento .programacao {
+  padding: 60px 0;
+}
+
+.page.o-evento h2 {
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+}
+
+.page.o-evento p {
+  max-width: 800px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
