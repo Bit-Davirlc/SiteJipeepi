@@ -1,0 +1,183 @@
+/* =========================================
+   RESPONSIVE.CSS - Adaptações Mobile e Dark Mode
+   ========================================= */
+
+/* --- Tablet e Mobile (Telas abaixo de 768px) --- */
+@media screen and (max-width: 768px) {
+
+    /* 1. Ajustes Gerais */
+    .container {
+        width: 100%;
+        padding: 0 20px;
+    }
+
+    section {
+        margin-bottom: 2rem;
+    }
+
+    /* 2. Cabeçalho (Header) */
+    .header-content {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .logo-area {
+        margin-bottom: 0; /* Remove margem antiga */
+    }
+
+    .logo {
+        height: 55px; /* Um pouco menor no mobile para não ocupar tudo */
+    }
+
+    .hamburger {
+        display: flex;
+        margin-left: 0; /* O gap do pai já cuida do espaço */
+    }
+
+    /* O Menu em si (Escondido por padrão) */
+    nav ul {
+        position: fixed;
+        top: 70px; /* Altura do header */
+        right: -100%; /* Joga para fora da tela à direita */
+        width: 100%;
+        height: calc(100vh - 70px);
+        background-color: var(--bg-card); /* Respeita o Tema (Claro/Escuro) */
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding-top: 3rem;
+        transition: right 0.4s ease; /* Animação de deslize */
+        box-shadow: -2px 5px 10px var(--shadow-color);
+        z-index: 999;
+        gap: 0;
+    }
+
+    /* Classe que o JS adiciona para mostrar o menu */
+    nav ul.active {
+        right: 0;
+    }
+
+    /* Estilo dos Links no Menu Mobile */
+    nav li {
+        width: 100%;
+        text-align: center;
+    }
+
+    nav a {
+        display: block;
+        padding: 1.5rem;
+        font-size: 1.2rem;
+        border-bottom: 1px solid var(--border-color); /* Borda dinâmica */
+        color: var(--text-main);
+        border-radius: 0; /* Remove arredondamento no mobile */
+    }
+
+    /* Hover no mobile */
+    nav a:hover, nav a.active {
+        background-color: var(--bg-hover);
+        color: var(--brand-primary);
+    }
+
+    /* Botão de Tema no Mobile */
+    .theme-btn {
+        margin-left: auto; /* Empurra para perto do hambúrguer */
+        margin-right: 15px;
+    }
+
+    /* 4. Hero Section */
+    .hero {
+        padding: 3rem 0;
+    }
+
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+
+    /* 5. Páginas Internas */
+    .contact-layout {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .contact-info, 
+    .contact-form-wrapper {
+        min-width: 100%;
+    }
+    
+    .map-box iframe {
+        height: 250px;
+    }
+
+    .team-grid {
+        gap: 20px;
+    }
+    
+    .team-card {
+        width: 100%;
+        max-width: 400px;
+    }
+}
+
+.row-group {
+    flex-direction: column;
+    gap: 0;
+}
+
+/* --- Mobile Pequeno (Telas abaixo de 480px) --- */
+@media screen and (max-width: 480px) {
+
+    /* Tipografia */
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.3rem; }
+    
+    /* Formulários */
+    .form-section {
+        padding: 1.5rem;
+    }
+
+    input, select, textarea {
+        font-size: 16px; /* Previne zoom no iOS */
+    }
+
+    /* Tabelas (Scroll Horizontal) */
+    .day-title {
+        font-size: 1.1rem;
+        text-align: center;
+    }
+
+    .table-responsive {
+        position: relative;
+    }
+    
+    /* Aviso de rolagem adaptado ao tema */
+    .table-responsive::after {
+        content: '→ Deslize para ver mais';
+        display: block;
+        text-align: right;
+        font-size: 0.75rem;
+        color: var(--text-muted); /* Variável de cor correta */
+        padding: 8px;
+        font-style: italic;
+    }
+
+    .schedule-table th, 
+    .schedule-table td {
+        padding: 12px 10px;
+        font-size: 0.85rem;
+    }
+
+    /* Botões Full Width */
+    .btn-cta, .btn-download {
+        width: 100%;
+        text-align: center;
+        display: flex; /* Garante alinhamento do ícone se houver */
+        justify-content: center;
+    }
+}

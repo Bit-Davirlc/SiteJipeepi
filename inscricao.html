@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscrição - JIPEEPI</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo-area">
+                <a href="index.html">
+                    <img src="assets/img/logos/logo-jipeepi.png" alt="Logo JIPEEPI Home" class="logo">
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="sobre.html">Sobre</a></li>
+                    <li><a href="programacao.html">Programação</a></li>
+                    <li><a href="palestrantes.html">Palestrantes</a></li>
+                    <li><a href="inscricao.html">Inscrição</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                </ul>
+            </nav>
+            <!-- <button id="theme-toggle" class="theme-btn" aria-label="Alternar Tema Escuro">
+                <span class="icon">🌙</span>
+            </button> -->
+            <button class="hamburger" aria-label="Abrir Menu" aria-expanded="false">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="form-section">
+            <h1>Ficha de Inscrição JIPEEPI</h1>
+            <p>Preencha os dados abaixo e anexe o comprovante. Campos com (*) são obrigatórios.</p>
+
+            <form id="formInscricao" action="#" method="POST" enctype="multipart/form-data">
+                
+                <fieldset>
+                    <legend>Dados Pessoais</legend>
+                    
+                    <div class="form-group">
+                        <label for="nome">Nome Completo *</label>
+                        <input type="text" id="nome" name="nome" required placeholder="Sua resposta">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">E-mail *</label>
+                        <input type="email" id="email" name="email" required placeholder="Sua resposta">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cpf">CPF *</label>
+                        <input type="text" id="cpf" name="cpf" required placeholder="000.000.000-00" maxlength="14">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="celular">Celular com DDD (WhatsApp) *</label>
+                        <input type="tel" id="celular" name="celular" required placeholder="(00) 00000-0000" maxlength="15">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="deficiencia">Você é participante com alguma Deficiência? Especifique qual(is).</label>
+                        <input type="text" id="deficiencia" name="deficiencia" placeholder="Sua resposta (deixe em branco se não houver)">
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Formação e Instituição</legend>
+                    
+                    <div class="form-group">
+                        <label for="instituicao">Instituição *</label>
+                        <input type="text" id="instituicao" name="instituicao" required placeholder="Sua resposta">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="formacao">Formação Acadêmica *</label>
+                        <select id="formacao" name="formacao" required>
+                            <option value="">Selecione...</option>
+                            <option value="medio_tecnico">Ensino Médio/Técnico</option>
+                            <option value="graduacao_andamento">Graduação em andamento</option>
+                            <option value="graduacao_completa">Graduação completa</option>
+                            <option value="mestrado_andamento">Mestrado em andamento</option>
+                            <option value="mestrado_completa">Mestrado completo</option>
+                            <option value="doutorado_andamento">Doutorado em andamento</option>
+                            <option value="doutorado_finalizado">Doutorado finalizado</option>
+                        </select>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Endereço Completo</legend>
+                    
+                    <div class="form-group">
+                        <label for="cep">CEP *</label>
+                        <input type="text" id="cep" name="cep" required placeholder="00000-000" maxlength="9">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="endereco">Endereço (Rua, Nº, Compl.) *</label>
+                        <input type="text" id="endereco" name="endereco" required placeholder="Sua resposta">
+                    </div>
+
+                    <div class="row-group"> <div class="form-group half">
+                            <label for="bairro">Bairro *</label>
+                            <input type="text" id="bairro" name="bairro" required placeholder="Sua resposta">
+                        </div>
+                        <div class="form-group half">
+                            <label for="cidade">Cidade *</label>
+                            <input type="text" id="cidade" name="cidade" required placeholder="Sua resposta">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="uf">UF *</label>
+                        <input type="text" id="uf" name="uf" required placeholder="SP" maxlength="2" style="text-transform: uppercase;">
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Pagamento</legend>
+                    
+                    <div class="form-group upload-wrapper">
+                        <span class="upload-label-text">Comprovante de Pagamento da Taxa de Inscrição *</span>
+                        <p class="upload-desc">Faça upload de 1 arquivo aceito: PDF. O tamanho máximo é de 100 MB.</p>
+                        
+                        <input type="file" id="comprovante" name="comprovante" accept=".pdf" required hidden>
+                        
+                        <label for="comprovante" class="btn-upload-custom">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+                            </svg>
+                            <span>Adicionar arquivo</span>
+                        </label>
+
+                        <div id="file-name-display" class="file-name-box">Nenhum arquivo selecionado</div>
+                    </div>
+                </fieldset>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-cta">Enviar</button>
+                    <button type="reset" class="btn-reset">Limpar formulário</button>
+                </div>
+
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2026 JIPEEPI. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/inscricao.js"></script>
+</body>
+</html>

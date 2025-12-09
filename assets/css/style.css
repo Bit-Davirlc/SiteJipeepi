@@ -1,0 +1,810 @@
+/* =========================================
+   SITEJIPEEPI - STYLESHEET (FINAL & ACESSÍVEL)
+   ========================================= */
+
+/* =========================================
+   1. VARIÁVEIS E TEMAS
+   ========================================= */
+:root {
+    /* --- Paleta da Marca (Inclusiva / Acessível) --- */
+    --brand-primary: #005f9e;       /* Azul Institucional - Alto contraste */
+    --brand-hover: #004b7c;         /* Azul Escuro - Foco e Hover */
+    --brand-secondary: #4da1ff;     /* Azul Claro - Destaques */
+    --brand-accent: #003366;        /* Azul Marinho - Títulos e Ênfase */
+
+    /* --- Tema Claro (Padrão) --- */
+    --bg-body: #f5f7f8;             /* Fundo suave */
+    --bg-card: #ffffff;             /* Cartões e Header */
+    --bg-input: #f7f7f7;            /* Inputs */
+    --bg-hover: #e9f2fb;            /* Hover suave */
+
+    --text-main: #2e2e2e;           /* Preto suave */
+    --text-muted: #595959;          /* Cinza neutro */
+    --text-inverse: #ffffff;        /* Texto branco */
+
+    --border-color: #d9d9d9;
+    --shadow-color: rgba(0,0,0,0.12);
+
+    /* --- Botões --- */
+    --btn-hover: #b8ddfd;           /* Hover dos botões */
+
+    /* Feedback Inclusivo */
+    --warning: #d64545;
+    --success: #1b8f4b;
+    --info: #0277bd;
+    --focus: #ffbf47;               /* Amarelo de foco */
+
+    /* Interface */
+    --radius: 8px;
+    --transition: all 0.3s ease;
+}
+
+
+
+/* =========================================
+   2. RESET E BASE
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+    line-height: 1.6;
+    color: var(--text-main);
+    background-color: var(--bg-body);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition);
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* =========================================
+   3. CABEÇALHO E NAVEGAÇÃO
+   ========================================= */
+header {
+    background: rgba(255, 255, 255, 0.95); 
+    backdrop-filter: blur(10px); 
+    -webkit-backdrop-filter: blur(10px); /* Safari */
+    
+    box-shadow: 0 4px 20px var(--shadow-color);
+    padding: 0.5rem 0; /* Padding menor pois o logo cresceu */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: background-color 0.3s, padding 0.3s;
+    border-bottom: 5px solid var(--brand-secondary);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* Centraliza verticalmente perfeitamente */
+}
+
+.logo {
+    height: 100px; /* Seu tamanho aumentado em 30% */
+    width: auto;
+    transition: transform 0.3s;
+    display: block; /* Remove espaços fantasmas de imagens */
+}
+
+.logo:hover {
+    transform: scale(1.02);
+}
+
+/* Área de Navegação */
+nav ul {
+    display: flex;
+    gap: 20px; /* Mais espaço entre os links */
+    align-items: center;
+    margin: 0;
+}
+
+/* Links do Menu */
+nav a {
+    color: var(--brand-primary);
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 50px; /* Formato de Pílula (Mais moderno) */
+    border-bottom: none; /* Removemos a linha antiga */
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+nav a:hover {
+    background-color: var(--btn-hover);
+    color: var(--brand-hover);
+}
+
+/* Link Ativo com Design "Pílula" */
+nav a.active {
+    background-color: var(--brand-primary);
+    color: #ffffff; /* Texto branco */
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(0, 95, 158, 0.3);
+}
+
+/* Agrupamento de Botões (Tema + Hambúrguer) */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Espaço entre a Lua e o Hambúrguer */
+}
+
+/* =========================================
+   4. COMPONENTES GLOBAIS
+   ========================================= */
+h1, h2, h3 {
+    color: var(--brand-accent);
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.btn-cta {
+    display: inline-block;
+    background-color: var(--bg-card);
+    color: var(--brand-primary);
+    padding: 14px 32px;
+    font-weight: bold;
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    border: 2px solid transparent;
+}
+
+.btn-cta:hover {
+    background-color: var(--bg-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px var(--shadow-color);
+}
+
+/* Foco Acessível (Navegação por Teclado) */
+:focus-visible {
+    outline: 3px solid var(--brand-secondary);
+    outline-offset: 2px;
+}
+
+/* =========================================
+   5. SEÇÃO HERO (BANNER)
+   ========================================= */
+.hero {
+    background: linear-gradient(135deg, #005f9e 0%, #003366 100%);
+    color: #ffffff;
+    text-align: center;
+    padding: 5rem 0;
+    margin-bottom: 3rem;
+}
+
+.hero h1 {
+    color: #ffffff;
+    font-size: 2.5rem;
+    max-width: 800px;
+    margin: 0 auto 1rem;
+}
+
+.subtitle {
+    font-size: 1.25rem;
+    opacity: 0.9;
+    margin-bottom: 2rem;
+    font-weight: 300;
+}
+
+/* =========================================
+   6. CONTEÚDO E PÁGINAS (SOBRE/HOME)
+   ========================================= */
+section {
+    margin-bottom: 3rem;
+}
+
+.intro-text, .intro {
+    text-align: center;
+    max-width: 1000px;
+    margin: 3rem auto;
+}
+
+p.lead {
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+}
+
+p.sobre-text { 
+    text-align: justify;       /* Força justificado */
+    max-width: 100%;           /* Ocupa a largura disponível do pai (1000px) */
+    margin: 0 auto 1rem auto;  /* Centraliza o bloco e dá espaço abaixo */
+}
+
+.missao-box {
+    background-color: var(--bg-hover);
+    padding: 2.5rem;
+    border-radius: var(--radius);
+    border-left: 6px solid var(--brand-primary);
+    box-shadow: 0 2px 5px var(--shadow-color);
+}
+
+.missao-box h3 {
+    color: var(--brand-primary);
+}
+
+/* =========================================
+   7. FORMULÁRIOS
+   ========================================= */
+.form-section {
+    background: var(--bg-card);
+    padding: 2.5rem;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 12px var(--shadow-color);
+    max-width: 700px;
+    margin: 3rem auto;
+    border: 1px solid var(--border-color);
+}
+
+fieldset {
+    border: 1px solid var(--border-color);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-radius: var(--radius);
+}
+
+legend {
+    padding: 0 10px;
+    color: var(--brand-primary);
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    font-size: 1rem;
+    transition: var(--transition);
+    background-color: var(--bg-input);
+    color: var(--text-main);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    background-color: var(--bg-card);
+    border-color: var(--brand-secondary);
+    box-shadow: 0 0 0 4px rgba(77, 161, 255, 0.15); /* Efeito Focus Ring */
+    outline: none;
+}
+
+button[type="submit"] {
+    background-color: var(--brand-primary);
+    color: #ffffff;
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-top: 1rem;
+}
+
+button[type="submit"]:hover {
+    background-color: var(--brand-hover);
+}
+
+/* Checkbox */
+.checkbox-group {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 15px;
+    background-color: var(--bg-input);
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+}
+
+.hidden {
+    display: none;
+}
+
+/* =========================================
+   8. TABELAS (PROGRAMAÇÃO)
+   ========================================= */
+.schedule-intro {
+    text-align: center;
+    margin: 3rem 0;
+}
+
+.btn-download {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+    color: var(--brand-primary);
+    font-weight: bold;
+    border: 2px solid var(--brand-primary);
+    padding: 10px 25px;
+    border-radius: 50px;
+    transition: var(--transition);
+}
+
+.btn-download:hover {
+    background-color: var(--brand-primary);
+    color: #ffffff;
+}
+
+.day-title {
+    background-color: var(--brand-secondary);
+    color: #ffffff;
+    padding: 15px 20px;
+    border-radius: var(--radius) var(--radius) 0 0;
+    margin-top: 2rem;
+    font-size: 1.2rem;
+}
+
+.table-responsive {
+    overflow-x: auto;
+    border: 1px solid var(--border-color);
+    border-top: none;
+    border-radius: 0 0 var(--radius) var(--radius);
+    background: var(--bg-card);
+}
+
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+.schedule-table th, 
+.schedule-table td {
+    padding: 18px 20px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-main);
+}
+
+.schedule-table th {
+    background-color: var(--brand-primary);
+    color: #ffffff;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+/* Zebra Striping */
+.schedule-table tbody tr:nth-child(even) {
+    background-color: var(--bg-input);
+}
+
+.schedule-table tbody tr:hover {
+    background-color: var(--bg-hover);
+}
+
+.break-row {
+    background-color: #fff8e1 !important; /* Amarelo no Light */
+    color: #856404;
+    border-left: 5px solid #ffc107;
+}
+
+/* Ajuste Dark Mode para a linha de intervalo */
+[data-theme="dark"] .break-row {
+    background-color: #423a1a !important; /* Amarelo escuro */
+    color: #ffd54f;
+}
+
+.time {
+    color: var(--brand-primary);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.desc {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+    font-style: italic;
+}
+
+/* =========================================
+   9. PÁGINAS CONTATO & EQUIPE
+   ========================================= */
+.contact-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    margin-top: 3rem;
+}
+
+.contact-info, .contact-form-wrapper {
+    flex: 1;
+    min-width: 300px;
+}
+
+.info-item {
+    background: var(--bg-card);
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    box-shadow: 0 2px 4px var(--shadow-color);
+    margin-bottom: 1.5rem;
+    border-left: 4px solid var(--brand-secondary);
+}
+
+.map-box iframe {
+    width: 100%;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+}
+
+.team-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 2rem;
+}
+
+.team-card {
+    background: var(--bg-card);
+    padding: 2rem;
+    border-radius: var(--radius);
+    box-shadow: 0 2px 10px var(--shadow-color);
+    width: 320px;
+    text-align: center;
+    border-top: 4px solid var(--brand-secondary);
+    transition: var(--transition);
+}
+
+.team-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px var(--shadow-color);
+}
+
+.photo-placeholder img {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 1rem auto;
+    border: 4px solid var(--bg-hover);
+}
+
+.role {
+    color: var(--brand-primary);
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
+}
+
+.partner-box {
+    background-color: var(--bg-card);
+    padding: 2rem;
+    border-radius: var(--radius);
+    border-left: 5px solid var(--brand-secondary);
+    box-shadow: 0 2px 5px var(--shadow-color);
+}
+
+/* =========================================
+   10. RODAPÉ
+   ========================================= */
+footer {
+    background-color: #2c3e50; /* Escuro por padrão (Design) */
+    color: #bdc3c7;
+    padding: 3rem 0;
+    margin-top: 4rem;
+    text-align: center;
+    border-top: 5px solid var(--brand-secondary);
+}
+
+[data-theme="dark"] footer {
+    background-color: #0a0a0a; /* Mais escuro no tema Dark */
+}
+
+footer strong {
+    color: #ffffff;
+}
+
+/* =========================================
+   11. COMPONENTES DE AÇÃO (Botão Tema e Hambúrguer)
+   ========================================= */
+
+/* Botão de Troca de Tema */
+.theme-btn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: var(--transition);
+    color: var(--text-main);
+    margin-left: 0; /* Remove margem antiga, agora controlada pelo gap */
+}
+
+.theme-btn:hover {
+    background-color: var(--bg-hover);
+    border-color: var(--brand-primary);
+}
+
+/* Menu Hambúrguer (Mobile) */
+.hamburger {
+    display: none; /* Escondido no Desktop */
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 21px;
+    z-index: 1100;
+}
+
+.hamburger .bar {
+    height: 3px;
+    width: 100%;
+    background-color: var(--brand-primary);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+/* Animação do X */
+.hamburger.active .bar:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+}
+.hamburger.active .bar:nth-child(2) {
+    opacity: 0;
+}
+.hamburger.active .bar:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
+/* =========================================
+   PÁGINA DE PALESTRANTES
+   ========================================= */
+
+/* O Grid que organiza os cartões */
+.speakers-grid {
+    display: grid;
+    /* Cria colunas automáticas com largura mínima de 300px */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 30px;
+    margin-bottom: 4rem;
+}
+
+/* O Cartão Individual */
+.speaker-card {
+    background-color: var(--bg-card);
+    border-radius: var(--radius);
+    box-shadow: 0 4px 10px var(--shadow-color);
+    overflow: hidden; /* Garante que nada saia do card */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+}
+
+.speaker-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    border-color: var(--brand-secondary);
+}
+
+/* Área da Foto (Parte superior) */
+.speaker-header {
+    background: linear-gradient(135deg, var(--brand-primary), var(--brand-accent));
+    padding: 2rem 0;
+    text-align: center;
+}
+
+.speaker-header img {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #ffffff;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    margin: 0 auto; /* Centraliza a imagem */
+}
+
+/* Área de Texto (Parte inferior) */
+.speaker-body {
+    padding: 1.5rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Faz o corpo ocupar o espaço restante */
+}
+
+.speaker-body h3 {
+    color: var(--brand-primary);
+    font-size: 1.25rem;
+    margin-bottom: 0.2rem;
+}
+
+.speaker-role {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: var(--brand-secondary);
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.speaker-bio {
+    font-size: 0.95rem;
+    color: var(--text-main);
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+
+/* Botão Link Lattes/Bio */
+.btn-lattes {
+    margin-top: auto; /* Empurra o botão para o final do card */
+    display: inline-block;
+    padding: 8px 16px;
+    border: 1px solid var(--brand-primary);
+    border-radius: 50px;
+    color: var(--brand-primary);
+    font-size: 0.85rem;
+    font-weight: bold;
+    transition: all 0.3s;
+    text-decoration: none;
+    align-self: center;
+}
+
+.btn-lattes:hover {
+    background-color: var(--brand-primary);
+    color: #ffffff;
+}
+
+/* --- Estilos Extras para Formulário de Inscrição --- */
+
+/* Agrupamento Lado a Lado (Responsivo) */
+.row-group {
+    display: flex;
+    gap: 20px;
+}
+
+.form-group.half {
+    flex: 1; /* Ocupa metade do espaço */
+}
+
+/* Botões de Ação */
+.form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 2rem;
+    align-items: center;
+}
+
+button[type="reset"] {
+    background-color: var(--brand-primary);
+    color: #ffffff;
+    width: 50%;
+    padding: 15px;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-top: 1rem;
+}
+
+button[type="reset"]:hover {
+    background-color: var(--brand-hover);
+}
+
+.btn-reset:hover {
+    background-color: var(--bg-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px var(--shadow-color);
+}
+
+/* =========================================
+   BOTÃO DE UPLOAD PERSONALIZADO
+   ========================================= */
+
+.upload-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.upload-label-text {
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.upload-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+/* O Botão "Adicionar Arquivo" */
+.btn-upload-custom {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    border: 1px solid var(--brand-secondary); /* Borda azul clara/média */
+    border-radius: 50px; /* Formato Pílula */
+    background-color: var(--bg-card);
+    color: var(--brand-primary);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: var(--transition);
+    width: fit-content; /* Ocupa apenas o tamanho do texto */
+}
+
+.btn-upload-custom svg {
+    stroke: var(--brand-primary); /* Cor do ícone */
+}
+
+.btn-upload-custom:hover {
+    background-color: var(--bg-hover); /* Fundo azulzinho claro */
+    border-color: var(--brand-primary);
+}
+
+/* Texto onde aparece o nome do arquivo */
+.file-name-box {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 5px;
+    padding-left: 5px;
+}
+
+/* Estilo para quando um arquivo é selecionado (via JS) */
+.file-name-box.has-file {
+    color: var(--success); /* Fica verde */
+    font-weight: 600;
+    font-style: normal;
+}
